@@ -1,0 +1,20 @@
+{
+  "name": "AccountPulse",
+  "install": "./.cursor/install.sh",
+  "terminals": [
+    {
+      "name": "backend",
+      "command": "cd backend && .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload",
+      "description": "FastAPI backend (REST API + nightly scheduler) on http://localhost:8000"
+    },
+    {
+      "name": "frontend",
+      "command": "cd frontend && npm run dev -- --host 0.0.0.0",
+      "description": "React/Vite dev server on http://localhost:5173 (proxies /api to the backend)"
+    }
+  ],
+  "ports": [
+    { "name": "backend", "port": 8000 },
+    { "name": "frontend", "port": 5173 }
+  ]
+}
